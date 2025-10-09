@@ -29,7 +29,7 @@ jobs:
 
       - name: build and push docker image
         run: |
-          docker build -t ${{ secrets.ACR_LOGIN_SERVER }}/$REPONAME:$TAG -f result/Dockerfile ./result
+          docker build -t ${{ secrets.ACR_LOGIN_SERVER }}/$REPONAME:$TAG -f vote/Dockerfile ./vote
           docker push ${{ secrets.ACR_LOGIN_SERVER }}/$REPONAME:$TAG
           echo "Building and pushing image"
 
