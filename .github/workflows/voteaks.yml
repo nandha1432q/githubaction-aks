@@ -1,0 +1,34 @@
+on:
+    push:
+        paths:
+            - vote/**
+    workflow_dispatch:
+
+env:
+    REPONAME: voteapp
+    TAG: ${{ github.run_id }}
+
+jobs:
+  build-and-push:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: login to azure
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: login to azure container registry
+        uses: azure/docker-login@v1
+        with:
+          login-server: ${{ secrets.ACR_LOGIN_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: build and push docker image
+        run: |
+          docker build -t ${{ secrets.ACR_LOGIN_SERVER }}/$REPONAME:$TAG -f result/Dockerfile ./result
+          docker push ${{ secrets.ACR_LOGIN_SERVER }}/$REPONAME:$TAG
+          echo "Building and pushing image"
