@@ -7,7 +7,7 @@ import json
 import logging
 
 option_a = os.getenv('OPTION_A', "Cricket")
-option_b = os.getenv('OPTION_B', "Hockey")
+option_b = os.getenv('OPTION_B', "Football")
 hostname = socket.gethostname()
 
 app = Flask(__name__)
