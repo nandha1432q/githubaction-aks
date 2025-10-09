@@ -38,10 +38,10 @@ jobs:
           az aks get-credentials --resource-group ${{ secrets.AKS_RESOURCE_GROUP }} --name ${{ secrets.AKS_CLUSTER_NAME }} --overwrite-existing
           echo "Getting AKS credentials"
           
-      - name: create secret for acr in aks
-        run: |
-          kubectl create secret docker-registry acr-secret --docker-server=${{ secrets.ACR_LOGIN_SERVER }} --docker-username=${{ secrets.ACR_USERNAME }} --docker-password=${{ secrets.ACR_PASSWORD }} --namespace default
-          echo "Creating secret for ACR in AKS"
+      # - name: create secret for acr in aks
+      #   run: |
+      #     kubectl create secret docker-registry acr-secret --docker-server=${{ secrets.ACR_LOGIN_SERVER }} --docker-username=${{ secrets.ACR_USERNAME }} --docker-password=${{ secrets.ACR_PASSWORD }} --namespace default
+      #     echo "Creating secret for ACR in AKS"
 
       - name: update image in result-deployment.yaml
         run: |
