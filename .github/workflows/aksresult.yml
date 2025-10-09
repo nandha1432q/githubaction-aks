@@ -5,7 +5,7 @@ on:
     workflow_dispatch:
 
 env:
-    REPONAME: nandhareg
+    REPONAME: resultapp
     TAG: ${{ github.run_id }}
 
 jobs:
