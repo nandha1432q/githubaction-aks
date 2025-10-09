@@ -45,7 +45,7 @@ jobs:
 
       - name: update image in vote-deployment.yaml
         run: |  
-          sed -i 's|image: .*|image: '"${{ secrets.ACR_LOGIN_SERVER }}"'/'"$REPONAME"':'"$TAG"'|g' k8s-specifications/vote-deployment.yaml
+          sed -i 's|image: .*|image: '"${{ secrets.ACR_LOGIN_SERVER }}"'/'"$REPONAME"':'"$TAG"'|g' k8s-specifications/vote/vote-deployment.yaml
           cat k8s-specifications/vote-deployment.yaml
           echo "Updating image in vote-deployment.yaml"   
       - name: deploy to aks
