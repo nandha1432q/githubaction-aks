@@ -50,5 +50,5 @@ jobs:
           echo "Updating image in vote-deployment.yaml"   
       - name: deploy to aks
         run: |  
-          kubectl apply -f k8s-specifications/vote-*.yaml
+          kubectl apply -f k8s-specifications/vote
           echo "Deploying to AKS" 
